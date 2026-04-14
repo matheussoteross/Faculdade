@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class VerificadorPrimo {
+    public static void main(String[] args) {
+        Scanner leitor = new Scanner(System.in);
+
+        System.out.print("Digite um número inteiro positivo: ");
+        int n = leitor.nextInt();
+
+        boolean ehPrimo = true;
+
+        if (n <= 1) {
+            ehPrimo = false;
+        } else {
+            int divisor = 2;
+            // Otimização: testar apenas até a raiz quadrada de n
+            double limite = Math.sqrt(n);
+
+            while (divisor <= limite) {
+                if (n % divisor == 0) {
+                    ehPrimo = false;
+                    break; // Interrompe assim que encontrar um divisor
+                }
+                divisor++;
+            }
+        }
+
+        if (ehPrimo) {
+            System.out.println("O número " + n + " é primo.");
+        } else {
+            System.out.println("O número " + n + " não é primo.");
+        }
+
+        leitor.close();
+    }
+}
